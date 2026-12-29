@@ -13,7 +13,7 @@ from src.workshop_scanner import WorkshopMod
 
 
 class ModCard(ctk.CTkFrame):
-    """A clean horizontal card representing a single Workshop mod."""
+    """A clean horizontal card representing a single Workshop mod in L4D2 Official style."""
 
     def __init__(
         self,
@@ -23,7 +23,14 @@ class ModCard(ctk.CTkFrame):
         on_toggle: Callable[[str, bool], None],
         **kwargs,
     ) -> None:
-        super().__init__(master, corner_radius=10, fg_color=("#2b2b2b", "#23262d"), **kwargs)
+        super().__init__(
+            master,
+            corner_radius=10,
+            fg_color="#181a20",
+            border_width=1,
+            border_color="#262932",
+            **kwargs,
+        )
         self.mod = mod
         self._on_toggle = on_toggle
         self._var = ctk.BooleanVar(value=enabled)
@@ -54,6 +61,7 @@ class ModCard(ctk.CTkFrame):
             info_frame,
             text=mod.title,
             font=ctk.CTkFont(size=14, weight="bold"),
+            text_color="#f1f3f5",
             anchor="w",
             justify="left",
         )
@@ -64,7 +72,7 @@ class ModCard(ctk.CTkFrame):
             info_frame,
             text=meta_text,
             font=ctk.CTkFont(size=12),
-            text_color=("gray40", "#9aa0a6"),
+            text_color="#868e96",
             anchor="w",
             justify="left",
         )
@@ -84,8 +92,8 @@ class ModCard(ctk.CTkFrame):
                     corner_radius=5,
                     padx=6,
                     pady=1,
-                    fg_color="#4a3516",
-                    text_color="#f0b429",
+                    fg_color="#3b260e",
+                    text_color="#f59f00",
                 ).grid(row=0, column=col, padx=(0, 6))
                 col += 1
 
@@ -97,8 +105,8 @@ class ModCard(ctk.CTkFrame):
                     corner_radius=5,
                     padx=6,
                     pady=1,
-                    fg_color="#2a3444",
-                    text_color="#8ab4f8",
+                    fg_color="#232730",
+                    text_color="#adb5bd",
                 ).grid(row=0, column=col)
 
         # Quick-access buttons (Workshop page & Reveal VPK) + Toggle switch
@@ -112,8 +120,9 @@ class ModCard(ctk.CTkFrame):
                 width=72,
                 height=26,
                 font=ctk.CTkFont(size=11),
-                fg_color="#2f3540",
-                hover_color="#3c4350",
+                fg_color="#22252d",
+                hover_color="#2e323d",
+                text_color="#dee2e6",
                 command=self._open_workshop,
             ).grid(row=0, column=0, padx=(0, 6))
 
@@ -123,8 +132,9 @@ class ModCard(ctk.CTkFrame):
             width=46,
             height=26,
             font=ctk.CTkFont(size=11),
-            fg_color="#2f3540",
-            hover_color="#3c4350",
+            fg_color="#22252d",
+            hover_color="#2e323d",
+            text_color="#dee2e6",
             command=self._reveal_vpk,
         ).grid(row=0, column=1, padx=(0, 10))
 
@@ -134,7 +144,9 @@ class ModCard(ctk.CTkFrame):
             variable=self._var,
             command=self._handle_toggle,
             width=46,
-            progress_color="#2ea043",
+            progress_color="#c92a2a",
+            button_color="#f1f3f5",
+            button_hover_color="#ffffff",
         )
         self.switch.grid(row=0, column=2)
 
@@ -145,9 +157,9 @@ class ModCard(ctk.CTkFrame):
             width=64,
             height=64,
             corner_radius=8,
-            fg_color=("#d0d0d0", "#323741"),
+            fg_color="#22252d",
             font=ctk.CTkFont(size=13, weight="bold"),
-            text_color=("gray30", "#8b949e"),
+            text_color="#868e96",
         )
 
     def _open_workshop(self) -> None:
