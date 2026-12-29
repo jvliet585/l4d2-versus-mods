@@ -480,10 +480,16 @@ class AppWindow(ctk.CTk):
 
     def _on_profile_selected(self, choice: str) -> None:
         if choice == NO_PROFILE_LABEL:
-            return
-        profile_ids = set(self.config_data.profiles.get(choice, []))
-        available_ids = {m.mod_id for m in self.all_mods}
-        self.selected_ids = profile_ids & available_ids
+            self.selected_ids = (
+                get_active_mod_ids(self.l4d2_dir) & {m.mod_id for m in self.all_mods}
+                if self.l4d2_dir
+                else set()
+            )
+        else:
+            profile_ids = set(self.config_data.profiles.get(choice, []))
+            available_ids = {m.mod_id for m in self.all_mods}
+            self.selected_ids = profile_ids & available_ids
+
         for mod_id, card in self.mod_cards.items():
             card.set_checked(mod_id in self.selected_ids)
         self._update_selection_label()
