@@ -12,6 +12,10 @@ Aplicación de escritorio en Python + CustomTkinter para habilitar mods de la St
 - **Alertas de `sv_consistency` / scripts**: etiqueta mods que contienen `scripts/`, `vscripts/` o `models/`.
 - **Acceso rápido**: botones para abrir el mod en Steam Workshop, localizar el `.vpk` y lanzar el juego (`steam://rungameid/550`).
 
+## Descarga
+- **Descarga directa:** [L4D2_Versus_Mods.exe (v1.0.1)](https://github.com/jvliet585/l4d2-versus-mods/raw/v1.0.1/dist/L4D2_Versus_Mods.exe)
+- **Página del Release:** [v1.0.1](https://github.com/jvliet585/l4d2-versus-mods/releases/tag/v1.0.1)
+
 ## Compilar el `.exe`
 ```bat
 build.bat
